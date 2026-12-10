@@ -1,3 +1,13 @@
+import os, threading
+from flask import Flask
+app = Flask(__name__)
+@app.route('/')
+def home():
+    return "Bot is Online!"
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+threading.Thread(target=run_web, daemon=True).start()
 import yfinance as yf
 import pandas as pd
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
