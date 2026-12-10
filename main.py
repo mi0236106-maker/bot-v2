@@ -28,7 +28,10 @@ def get_signal(symbol):
     df = yf.download(symbol, period="1d", interval="1m", progress=False)
     if df.empty or len(df) < 30:
         return None
-    close = df['Close'].flatten()
+    close = df['Close']
+    if isinstance(close, pd.DataFrame):
+        close = close.iloc[:, 0]
+    close = close.squeeze()
     price = float(close.iloc[-1])
 
     # RSI
